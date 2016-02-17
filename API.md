@@ -3,7 +3,7 @@
 ##### 1.1 User authentification
 
 Request: `POST /auth`  
-Request Body:  
+Request body:  
 ```json
 {
     !"code": STRING,
@@ -12,7 +12,7 @@ Request Body:
     !"ruberAppSecret": STRING
 }
 ```
-Request Headers:  
+Request headers:  
 `Accept=application/json`  
 `Content-Type=application/json`  
 Response:  
@@ -47,12 +47,57 @@ Object Market
 ##### 2.1 Get user groups
 
 Request: `GET /groups`  
-Request Params: `count`, `offset`, `!accessToken`  
-Request Headers: `Accept=application/json`  
+Request params: `count`, `offset`, `!accessToken`  
+Request headers: `Accept=application/json`  
 Response:  
 ```json
 {
     !"totalCount": INT,
     !"groups": Group[]
+}
+```
+
+### 3. Items
+
+Object Item  
+
+```json
+{
+    !"id": INT,
+    !"ownerId": NEGATIVE_INT,
+    !"title": STRING,
+    !"description": STRING,
+    !"price": {
+           !"amount": INT,
+           !"currency":{
+                !"id": INT,
+                !"name": STRING
+           },
+           !"text": STRING
+    },
+    !"category": {
+        !"id": INT,
+        !"name": STRING,
+        !"section": {
+            !"id": INT,
+            !"name": STRING
+        }
+    },
+    !"thumbPhoto": STRING,
+    !"date": INT,
+    !"availability": INT
+}
+```
+
+##### 3.1 Get items
+
+Request: `GET /items`  
+Request params: `!ownerId - отрицательное число, id группы vk`, `count`, `offset`, `!accessToken`  
+Request headers: `Accept=application/json`  
+Response:  
+```json
+{
+    !"totalCount": INT,
+    !"items": Item[]
 }
 ```
