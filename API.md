@@ -89,15 +89,27 @@ Object Item
 }
 ```
 
-##### 3.1 Get items
+##### 3.1 Get all items
 
 Request: `GET /items`  
-Request params: `!owner_id - отрицательное число, id группы vk`, `count`, `offset`, `!access_token`  
+Request params: `!owner_id` - negative integer(vk group id), `count`, `offset`, `!access_token`  
 Request headers: `Accept=application/json`  
 Response:  
 ```json
 {
     !"count": INT,
     !"items": Item[]
+}
+```
+
+##### 3.2 Get item
+
+Request: `GET /items/:id`, where id is item id  
+Request params: `!owner_id` - negative integer(vk group id), `!access_token`  
+Request headers: `Accept=application/json`  
+Response:
+```json
+{
+    !"item": Item
 }
 ```
