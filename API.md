@@ -7,9 +7,9 @@ Request body:
 ```json
 {
     !"code": STRING,
-    !"redirectURI": STRING,
-    !"ruberAppId": INT,
-    !"ruberAppSecret": STRING
+    !"redirect_uri": STRING,
+    !"ruber_app_id": INT,
+    !"ruber_app_secret": STRING
 }
 ```
 Request headers:  
@@ -18,8 +18,8 @@ Request headers:
 Response:  
 ```json
 {
-    !"ruberAccessToken": STRING,
-    !"vkId": INT
+    !"ruber_access_token": STRING,
+    !"id": INT
 }
 ```
 
@@ -29,7 +29,7 @@ Object Group
 
 ```json
 {
-    !"vkId": INT,  
+    !"id": INT,  
     !"name": STRING,
     !"market": Market
 }
@@ -40,14 +40,14 @@ Object Market
 ```json
 {
     !"enabled": BOOLEAN,
-    "itemsCount": INT
+    "items_count": INT
 }
 ```
 
 ##### 2.1 Get user groups
 
 Request: `GET /groups`  
-Request params: `count`, `offset`, `!accessToken`  
+Request params: `count`, `offset`, `!access_token`  
 Request headers: `Accept=application/json`  
 Response:  
 ```json
@@ -64,7 +64,7 @@ Object Item
 ```json
 {
     !"id": INT,
-    !"ownerId": NEGATIVE_INT,
+    !"owner_id": NEGATIVE_INT,
     !"title": STRING,
     !"description": STRING,
     !"price": {
@@ -83,7 +83,7 @@ Object Item
             !"name": STRING
         }
     },
-    !"thumbPhoto": STRING,
+    !"thumb_photo": STRING,
     !"date": INT,
     !"availability": INT
 }
@@ -92,7 +92,7 @@ Object Item
 ##### 3.1 Get items
 
 Request: `GET /items`  
-Request params: `!ownerId - отрицательное число, id группы vk`, `count`, `offset`, `!accessToken`  
+Request params: `!owner_id - отрицательное число, id группы vk`, `count`, `offset`, `!access_token`  
 Request headers: `Accept=application/json`  
 Response:  
 ```json
