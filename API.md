@@ -109,7 +109,5 @@ Request params: `!owner_id` - negative integer(vk group id), `!access_token`
 Request headers: `Accept=application/json`  
 Response:
 ```json
-{
-    !"item": Item
-}
+Item
 ```
