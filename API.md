@@ -52,7 +52,7 @@ Request headers: `Accept=application/json`
 Response:  
 ```json
 {
-    !"totalCount": INT,
+    !"count": INT,
     !"groups": Group[]
 }
 ```
@@ -97,7 +97,7 @@ Request headers: `Accept=application/json`
 Response:  
 ```json
 {
-    !"totalCount": INT,
+    !"count": INT,
     !"items": Item[]
 }
 ```
