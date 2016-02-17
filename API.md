@@ -119,4 +119,4 @@ Response:
 Request: `DELETE /items/:id`, where id is item id  
 Request params: `!owner_id` - negative integer(vk group id), `!access_token`  
 Request headers: `Accept=application/json`  
-Response: `HttpStatus.NO_CONTENT`(204-NO CONTENT)
+Response: `204-NO CONTENT`
