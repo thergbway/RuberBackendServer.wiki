@@ -197,6 +197,6 @@ Content-Disposition: form-data; name="photo_4_id"
 PHOTO_ID_AS_INTEGER
 ```
 Request body notes:
-If `has_photo_X` param set to true in `item_info` json then `photo_X_id` or `photo_X_raw` should be presented. Also `main_photo_id` or `main_photo_raw` should be presented but only one of them. JPG, PNG and GIF pictures formats are supported. Min picture size is 400x400 px  
+`item_info` json part is required only. If `has_photo_X` param set to true in `item_info` json then `photo_X_id` or `photo_X_raw` should be presented. Also `main_photo_id` or `main_photo_raw` should be presented but only one of them. JPG, PNG and GIF pictures formats are supported. Min picture size is 400x400 px.  
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/items/128229`
