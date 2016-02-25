@@ -135,8 +135,7 @@ Response headers: `Location: http://185.12.95.60:8081/ruber/items/128229`
 
 #####3.5 Edit item
 
-*NOTE! This is a multipart request. You must follow the appropriate standart*
-
+*NOTE! This is a multipart request. You must follow the appropriate standart*  
 Request: `PUT /items/:id` where id is item id  
 Request params: `!access_token`  
 Request headers: `Accept=application/json`, `Content-Type=multipart/form-data`  
