@@ -1,3 +1,4 @@
+```
 ----boundary
 Content-Disposition: form-data; name="item_info"
 
@@ -64,3 +65,4 @@ PHOTO_ID_AS_INTEGER
 Content-Disposition: form-data; name="photo_4_id"
 
 PHOTO_ID_AS_INTEGER
+```
