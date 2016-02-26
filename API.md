@@ -31,6 +31,9 @@ Object Group
 {
     !"id": INT,  
     !"name": STRING,
+    !"photo_50": STRING URL,
+    !"photo_100": STRING URL,
+    !"photo_200": STRING URL,
     !"market": Market
 }
 ```
