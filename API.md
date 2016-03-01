@@ -60,6 +60,22 @@ Response:
 }
 ```
 
+##### 2.2 Edit group  
+
+Request: `PUT /groups/:id` where id is a POSITIVE INTEGER (group id)  
+Request headers:  
+`Accept=application/json`  
+`Content-Type=application/json`  
+Request params:  `!access_token`  
+Request body:  
+```json
+{
+    !"market": INTEGER 1 or 0,
+    !"messages": INTEGER 1 or 0
+}
+```
+Response status: `200 OK`
+
 ### 3. Items
 
 Object Item  
