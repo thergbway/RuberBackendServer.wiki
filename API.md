@@ -71,7 +71,8 @@ Request body:
 ```json
 {
     !"market": INTEGER 1 or 0,
-    !"messages": INTEGER 1 or 0
+    !"messages": INTEGER 1 or 0,
+    !"market_contact": user_id as INTEGER or 0 for community messages
 }
 ```
 Response status: `200 OK`
