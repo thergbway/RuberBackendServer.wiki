@@ -72,7 +72,7 @@ Request body:
 {
     !"market": INTEGER 1 or 0,
     !"messages": INTEGER 1 or 0,
-    !"market_contact": user_id as INTEGER or 0 for community messages
+    !"market_contact": user_id as INTEGER or 0 for community messages. Set `messages` = 1 with `market_contact` = user_id then make another request with `market_contact` = 0 if you want to set the group as a market contact.
 }
 ```
 Response status: `200 OK`
