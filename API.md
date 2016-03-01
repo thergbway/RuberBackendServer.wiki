@@ -6,8 +6,7 @@ Request: `POST /auth`
 Request body:  
 ```json
 {
-    !"code": STRING,
-    !"redirect_uri": STRING,
+    !"vk_access_token": STRING,
     !"ruber_app_id": INT,
     !"ruber_app_secret": STRING
 }
