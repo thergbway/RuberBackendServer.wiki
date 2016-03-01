@@ -7,6 +7,7 @@ Request body:
 ```json
 {
     !"vk_access_token": STRING,
+    !"vk_user_id": INTEGER,
     !"ruber_app_id": INT,
     !"ruber_app_secret": STRING
 }
