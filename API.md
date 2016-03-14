@@ -196,4 +196,8 @@ Request body:
 }
 ```
 Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`
+Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`  
+
+##### 4.2 Get order
+
+Request: `GET /orders/:id`, where id is order id
