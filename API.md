@@ -154,7 +154,7 @@ Request body notes:
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/items/128229`
 
-#####3.5 Edit item
+##### 3.5 Edit item
 
 *NOTE! This is a multipart request. You must follow the appropriate standart*  
 Request: `PUT /items/:id` where id is item id  
@@ -164,3 +164,36 @@ Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Edit
 Request body notes:
 `item_info` json part is required only. If `has_photo_X` param set to true in `item_info` json then `photo_X_id` or `photo_X_raw` should be presented. Also `main_photo_id` or `main_photo_raw` should be presented but only one of them. JPG, PNG and GIF pictures formats are supported. Min picture size is 400x400 px.  
 Response status: `200 OK`
+
+### 4 Orders
+
+##### 4.1 Add order
+
+Request: `POST /orders`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`, `Content-Type=application/json`  
+Request body:
+```json
+{
+    !"title": STRING,
+    !"customer_id": INT,
+    !"created_timestamp": LONG,
+    "deadline_timestamp": LONG,
+    !"shipment_cost": INT,
+    !"status": ENUM(WAITING, PAID, DONE, CANCELLED),
+    "order_positions":[
+        {
+            "vk_id" : INT,
+            "vk_owner_id": INT,
+            !"title": STRING,
+            !"description": STRING,
+            !"price": INT,
+            !"amount": INT,
+            !"thumb_photo": STRING_URL
+        },
+        ...
+        ]
+}
+```
+Response status: `201 CREATED`  
+Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`
