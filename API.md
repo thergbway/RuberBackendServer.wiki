@@ -23,181 +23,466 @@ Response:
 }
 ```
 
-### 2. Groups  
+### 2 Orders
 
-Object Group
-
-```json
-{
-    !"id": INT,  
-    !"name": STRING,
-    !"photo_50": STRING URL,
-    !"photo_100": STRING URL,
-    !"photo_200": STRING URL,
-    !"market": Market
-}
-```
-
-Object Market
-
-```json
-{
-    !"enabled": BOOLEAN,
-    "items_count": INT
-}
-```
-
-##### 2.1 Get user groups
-
-Request: `GET /groups`  
-Request params: `count`, `offset`, `!access_token`  
-Request headers: `Accept=application/json`  
-Response:  
-```json
-{
-    !"count": INT,
-    !"groups": Group[]
-}
-```
-
-##### 2.2 Edit group  
-
-Request: `PUT /groups/:id` where id is a POSITIVE INTEGER (group id)  
-Request headers:  
-`Accept=application/json`  
-`Content-Type=application/json`  
-Request params:  `!access_token`  
-Request body:  
-```json
-{
-    !"market": INTEGER 1 or 0,
-    !"messages": INTEGER 1 or 0,
-    !"market_contact": INTEGER user_id or 0(community messages)
-}
-```
-Request body notes: Set `messages` = `1` with `market_contact` = user_id then make another request with `market_contact` = `0` if you want to set the group as a market contact.  
-Response status: `200 OK`
-
-### 3. Items
-
-Object Item  
-
-```json
-{
-    !"id": INT,
-    !"owner_id": NEGATIVE_INT,
-    !"title": STRING,
-    !"description": STRING,
-    !"price": {
-           !"amount": INT,
-           !"currency":{
-                !"id": INT,
-                !"name": STRING
-           },
-           !"text": STRING
-    },
-    !"category": {
-        !"id": INT,
-        !"name": STRING,
-        !"section": {
-            !"id": INT,
-            !"name": STRING
-        }
-    },
-    !"thumb_photo": STRING,
-    !"date": INT,
-    !"availability": INT
-}
-```
-
-##### 3.1 Get all items
-
-Request: `GET /items`  
-Request params: `!owner_id` - negative integer(vk group id), `count`, `offset`, `!access_token`  
-Request headers: `Accept=application/json`  
-Response:  
-```json
-{
-    !"count": INT,
-    !"items": Item[]
-}
-```
-
-##### 3.2 Get item
-
-Request: `GET /items/:id`, where id is item id  
-Request params: `!owner_id` - negative integer(vk group id), `!access_token`  
-Request headers: `Accept=application/json`  
-Response:
-```json
-{
-    !"item": Item
-}
-```
-
-##### 3.3 Delete item
-
-Request: `DELETE /items/:id`, where id is item id  
-Request params: `!owner_id` - negative integer(vk group id), `!access_token`  
-Request headers: `Accept=application/json`  
-Response status: `204 NO CONTENT`
-
-##### 3.4 Create new item
-
-*NOTE! This is a multipart request. You must follow the appropriate standart*  
-Request: `POST /items`  
-Request params: `!access_token`  
-Request headers: `Accept=application/json`, `Content-Type=multipart/form-data`    
-Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Create-item-request-body)  
-Request body notes:
-`item_info` json part is required only. If `has_photo_X` param set to true in `item_info` json then `photo_X_id` or `photo_X_raw` should be presented. Also `main_photo_id` or `main_photo_raw` should be presented but only one of them. JPG, PNG and GIF pictures formats are supported. Min picture size is 400x400 px.  
-Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/items/128229`
-
-##### 3.5 Edit item
-
-*NOTE! This is a multipart request. You must follow the appropriate standart*  
-Request: `PUT /items/:id` where id is item id  
-Request params: `!access_token`  
-Request headers: `Accept=application/json`, `Content-Type=multipart/form-data`  
-Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Edit-item-request-body)  
-Request body notes:
-`item_info` json part is required only. If `has_photo_X` param set to true in `item_info` json then `photo_X_id` or `photo_X_raw` should be presented. Also `main_photo_id` or `main_photo_raw` should be presented but only one of them. JPG, PNG and GIF pictures formats are supported. Min picture size is 400x400 px.  
-Response status: `200 OK`
-
-### 4 Orders
-
-##### 4.1 Add order
+##### 2.1 Add order
 
 Request: `POST /orders`  
 Request params: `!access_token`  
-Request headers: `Accept=application/json`, `Content-Type=application/json`  
+Request headers: `Content-Type=application/json`  
 Request body:
 ```json
 {
     !"title": STRING,
-    !"customer_id": INT,
-    !"created_timestamp": LONG,
-    "deadline_timestamp": LONG,
-    !"shipment_cost": INT,
-    !"status": ENUM(WAITING, PAID, DONE, CANCELLED),
-    "order_positions":[
+    "description": STRING,
+    !"status": ENUM("WAITING", "PAID", "DONE", "CANCELLED"),
+    "deadline_timestamp": LONG or NULL,
+    !"customer": {
+        !"name": STRING,
+        !"phone": STRING,
+        "vk_id": INTEGER or NULL
+    },
+    "shipment": {
+        !"address": STRING,
+        !"cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    "discount": {
+        !"title": STRING,
+        !"description": STRING,
+        !"thumb_photo": URL e.g. "http://google.com/pic1",
+        !"cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    !"item_replicas": [
         {
-            "vk_id" : INT,
-            "vk_owner_id": INT,
             !"title": STRING,
             !"description": STRING,
-            !"price": INT,
-            !"amount": INT,
-            !"thumb_photo": STRING_URL
+            !"thumb_photo": URL e.g. "http://google.com/pic1",
+            !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+            !"amount": INTEGER    
         },
-        ...
-        ]
+        ...        
+    ],
+    !"vk_item_replicas": [
+        {
+            !"title": STRING,
+            !"description": STRING,
+            !"thumb_photo": URL e.g. "http://google.com/pic1",
+            !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+            !"amount": INTEGER,
+            !"vk_id": INTEGER,
+            !"vk_owner_id": INTEGER    
+        },
+        ...        
+    ]
 }
 ```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`  
 
-##### 4.2 Get order
+##### 2.2 Get order by id
 
-Request: `GET /orders/:id`, where id is order id
+Request: `GET /orders/{id}`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response:  
+```json
+{
+    !"id": INTEGER,
+    !"title": STRING,
+    "description": STRING,
+    !"status": ENUM("WAITING", "PAID", "DONE", "CANCELLED"),
+    !"created_timestamp": LONG,
+    !"deadline_timestamp": LONG or NULL,
+    !"customer": {
+        !"name": STRING,
+        !"phone": STRING,
+        !"vk_id": INTEGER or NULL
+    },
+    !"shipment": NULL or {
+        !"address": STRING,
+        !"cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    !"discount": NULL or {
+        !"title": STRING,
+        !"description": STRING,
+        !"thumb_photo": URL e.g. "http://google.com/pic1",
+        !"cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    !"item_replicas": [
+        {
+            !"id": INTEGER,
+            !"title": STRING,
+            !"description": STRING,
+            !"thumb_photo": URL e.g. "http://google.com/pic1",
+            !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+            !"amount": INTEGER    
+        },
+        ...        
+    ],
+    !"vk_item_replicas": [
+        {
+            !"id": INTEGER,
+            !"title": STRING,
+            !"description": STRING,
+            !"thumb_photo": URL e.g. "http://google.com/pic1",
+            !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+            !"amount": INTEGER,
+            !"vk_id": INTEGER,
+            !"vk_owner_id": INTEGER    
+        },
+        ...        
+    ]
+}
+```
+
+##### 2.3 Get orders  
+Request: `GET /orders`, where id is order id  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`
+Response:  
+```json
+[
+    {
+        !"id": INTEGER,
+        !"title": STRING,
+        !"description": STRING,
+        !"status":  ENUM("WAITING", "PAID", "DONE", "CANCELLED"),
+        !"order_positions": INTEGER,
+        !"pinned_items": INTEGER
+    },
+    ...
+]
+```
+
+##### 2.4 Edit order  
+Request: `PUT /orders/{id}`  
+Request params: `!access_token`  
+Request headers: `Content-Type=application/json`  
+Request body:
+```json
+{
+    "title": STRING,
+    "description": STRING,
+    "status": ENUM("WAITING", "PAID", "DONE", "CANCELLED"),
+    "deadline_timestamp": LONG or NULL,
+    "discount": NULL or {
+        "title": STRING,
+        "description": STRING,
+        "thumb_photo": URL e.g. "http://google.com/pic1",
+        "cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    "shipment": NULL or {
+        "address": STRING,
+        "cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    "customer": {
+        "name": STRING,
+        "phone": STRING,
+        "vk_id": INTEGER or NULL
+    }
+}
+```
+Response status: ```200 OK```  
+
+### 3 Order positions  
+
+#### 3.1 Item replicas
+
+##### 3.1.1 Get item replica by id  
+
+Request: `GET /orders/{order_id}/item_replicas/{replica_id}`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"title": STRING,
+    !"description": STRING,
+    !"thumb_photo": URL e.g. "http://google.com/pic1",
+    !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+    !"amount": INTEGER
+}
+```
+
+##### 3.1.2 Get item replicas  
+
+Request: `GET /orders/{order_id}/item_replicas`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response body:  
+```json
+[
+    {
+        !"id": INTEGER,
+        !"title": STRING,
+        !"description": STRING,
+        !"thumb_photo": URL e.g. "http://google.com/pic1",
+        !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+        !"amount": INTEGER
+    },
+    ...
+]
+```
+
+##### 3.1.3 Delete item replica  
+
+Request: `DELETE /orders/{order_id}/item_replicas/{replica_id}`  
+Request params: `!access_token`  
+Request headers: -  
+Response status: ```204 NO CONTENT```  
+
+##### 3.1.4 Add item replica  
+
+Request: `POST /orders/{order_id}/item_replicas`  
+Request params: `!access_token`  
+Request headers: `Content-Type=application/json`  
+Request body:  
+```json
+{
+    !"title": STRING,
+    !"description": STRING,
+    !"thumb_photo": URL e.g. "http://google.com/pic1",
+    !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+    !"amount": INTEGER
+}
+```
+Response status: `201 CREATED`  
+Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/item_replicas/14`  
+
+#### 3.2 Vk Item replicas
+
+##### 3.2.1 Get vk item replica by id  
+
+Request: `GET /orders/{order_id}/vk_item_replicas/{replica_id}`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"title": STRING,
+    !"description": STRING,
+    !"thumb_photo": URL e.g. "http://google.com/pic1",
+    !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+    !"amount": INTEGER,
+    !"vk_id": INTEGER,
+    !"vk_owner_id": INTEGER
+}
+```
+
+##### 3.2.2 Get vk item replicas  
+
+Request: `GET /orders/{order_id}/vk_item_replicas`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response body:  
+```json
+[
+    {
+        !"id": INTEGER,
+        !"title": STRING,
+        !"description": STRING,
+        !"thumb_photo": URL e.g. "http://google.com/pic1",
+        !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+        !"amount": INTEGER,
+        !"vk_id": INTEGER,
+        !"vk_owner_id": INTEGER
+    },
+    ...
+]
+```
+
+##### 3.2.3 Delete vk item replica  
+
+Request: `DELETE /orders/{order_id}/vk_item_replicas/{replica_id}`  
+Request params: `!access_token`  
+Request headers: -  
+Response status: ```204 NO CONTENT```  
+
+##### 3.2.4 Add vk item replica  
+
+Request: `POST /orders/{order_id}/vk_item_replicas`  
+Request params: `!access_token`  
+Request headers: `Content-Type=application/json`  
+Request body:  
+```json
+{
+    !"title": STRING,
+    !"description": STRING,
+    !"thumb_photo": URL e.g. "http://google.com/pic1",
+    !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+    !"amount": INTEGER,
+    !"vk_id": INTEGER,
+    !"vk_owner_id": INTEGER
+}
+```
+Response status: `201 CREATED`  
+Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/vk_item_replicas/14`  
+
+### 4 Pinned messages for Order  
+
+##### 4.1 Get pinned message by id
+
+Request: `GET /orders/{order_id}/pinned_messages/{message_id}`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"position": INTEGER,
+    !"vk_message_id": LONG
+}
+```
+
+##### 4.2 Get pinned messages
+
+Request: `GET /orders/{order_id}/pinned_messages`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response body:  
+```json
+[
+    {
+        !"id": INTEGER,
+        !"position": INTEGER,
+        !"vk_message_id": LONG
+    },
+    ...
+]
+```
+
+##### 4.3 Delete pinned message
+
+Request: `DELETE /orders/{order_id}/pinned_messages/{message_id}`  
+Request params: `!access_token`  
+Request headers: -  
+Response status: ```204 NO CONTENT```  
+
+##### 4.4 Add pinned message  
+
+Request: `POST /orders/{order_id}/pinned_messages`  
+Request params: `!access_token`  
+Request headers: `Content-Type=application/json`  
+Request body:  
+```json
+{
+    !"position": INTEGER,
+    !"vk_message_id": LONG
+}
+```
+Response status: `201 CREATED`  
+Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_messages/14`  
+
+### 5 Pinned texts for Order
+
+##### 5.1 Get pinned text by id
+
+Request: `GET /orders/{order_id}/pinned_texts/{text_id}`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"position": INTEGER,
+    !"text": STRING
+}
+```
+
+##### 5.2 Get pinned texts
+
+Request: `GET /orders/{order_id}/pinned_texts`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json` 
+Response body:  
+```json
+[
+    {
+        !"id": INTEGER,
+        !"position": INTEGER,
+        !"text": STRING
+    },
+    ...
+]
+```
+
+##### 5.3 Delete pinned text
+
+Request: `DELETE /orders/{order_id}/pinned_texts/{text_id}`  
+Request params: `!access_token`  
+Request headers: -    
+Response status: ```204 NO CONTENT```  
+
+##### 5.4 Add pinned text  
+
+Request: `POST /orders/{order_id}/pinned_texts`  
+Request params: `!access_token`  
+Request headers: `Content-Type=application/json`  
+Request body:  
+```json
+{
+    !"position": INTEGER,
+    !"text": STRING
+}
+```
+Response status: `201 CREATED`  
+Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_texts/14`  
+
+### 6 Pinned files for Order
+
+##### 6.1 Get pinned file by id
+
+Request: `GET /orders/{order_id}/pinned_files/{file_id}`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"position": INTEGER,
+    !"file_name": STRING
+}
+```
+
+##### 6.2 Get pinned files
+
+Request: `GET /orders/{order_id}/pinned_files`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`
+Response body:  
+```json
+[
+    {
+        !"id": INTEGER,
+        !"position": INTEGER,
+        !"file_name": STRING
+    },
+    ...
+]
+```
+
+##### 6.3 Download pinned file content by id
+
+Request: `GET /orders/{order_id}/pinned_files/{file_id}/content`  
+Request params: `!access_token`  
+Request headers: `Accept=application/octet-stream` 
+
+##### 6.4 Delete pinned file
+
+Request: `DELETE /orders/{order_id}/pinned_files/{file_id}`  
+Request params: `!access_token`  
+Request headers: -  
+Response status: ```204 NO CONTENT```  
+
+##### 6.5 Add pinned file  
+
+*NOTE! This is a multipart request. You must follow the appropriate standart*  
+Request: `POST /orders/{order_id}/pinned_files/{file_id}`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`, `Content-Type=multipart/form-data; boundary={boundary}`    
+Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Create-pinned-file-request-body)  
+Request notes: do not forget about the boundary in `Content-Type=multipart/form-data` header. You must set the `position` parameter for this pinned file in requeset body. See the request body link.
+Response status: `201 CREATED`  
+Response headers: `Location: http://185.12.95.60:8081/ruber/orders/12/pinned_files/43`
