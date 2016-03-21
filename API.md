@@ -483,6 +483,6 @@ Request: `POST /orders/{order_id}/pinned_files/{file_id}`
 Request params: `!access_token`  
 Request headers: `Accept=application/json`, `Content-Type=multipart/form-data; boundary={boundary}`    
 Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Create-pinned-file-request-body)  
-Request notes: do not forget about the boundary in `Content-Type=multipart/form-data` header. You must set the `position` parameter for this pinned file in requeset body. See the request body link.
+Request notes: do not forget about the boundary in `Content-Type=multipart/form-data` header. You must set the `position` parameter for this pinned file in requeset body. See the request body link.  
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/12/pinned_files/43`
