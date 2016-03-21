@@ -136,9 +136,9 @@ Response:
 ```
 
 ##### 2.3 Get orders  
-Request: `GET /orders`, where id is order id  
+Request: `GET /orders`  
 Request params: `!access_token`  
-Request headers: `Accept=application/json`
+Request headers: `Accept=application/json`  
 Response:  
 ```json
 [
@@ -395,7 +395,7 @@ Response body:
 
 Request: `GET /orders/{order_id}/pinned_texts`  
 Request params: `!access_token`  
-Request headers: `Accept=application/json` 
+Request headers: `Accept=application/json`  
 Response body:  
 ```json
 [
@@ -436,7 +436,7 @@ Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_tex
 
 Request: `GET /orders/{order_id}/pinned_files/{file_id}`  
 Request params: `!access_token`  
-Request headers: `Accept=application/json`
+Request headers: `Accept=application/json`  
 Response body:  
 ```json
 {
@@ -450,7 +450,7 @@ Response body:
 
 Request: `GET /orders/{order_id}/pinned_files`  
 Request params: `!access_token`  
-Request headers: `Accept=application/json`
+Request headers: `Accept=application/json`  
 Response body:  
 ```json
 [
