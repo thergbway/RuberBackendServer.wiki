@@ -492,3 +492,40 @@ Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Crea
 Request notes: do not forget about the boundary in `Content-Type=multipart/form-data` header. You must set the `position` parameter for this pinned file in requeset body. See the request body link.  
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/12/pinned_files/43`
+
+### 7 Connected Vk groups
+
+##### 7.1 Get connected vk groups
+
+Request: `GET /connected_groups`  
+Request params: `!access_token`  
+Request headers: `Accept=application/json`  
+Response body:  
+```json
+[
+    INTEGER,
+    INTEGER,
+    INTEGER,
+    ...
+]
+```  
+
+##### 7.2 Add connected vk group  
+
+Request: `POST /connected_groups`  
+Request params: `!access_token`  
+Request headers: `Content-Type=application/json`  
+Request body:  
+```json
+{
+    !"vk_group_id": INTEGER
+}
+```
+Response status: `201 CREATED`  
+
+##### 7.3 Delete connected vk group
+
+Request: `DELETE /connected_groups/{vk_group_id}`  
+Request params: `!access_token`  
+Request headers: -  
+Response status: ```204 NO CONTENT```  
