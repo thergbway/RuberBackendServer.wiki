@@ -332,7 +332,8 @@ Response body:
 {
     !"id": INTEGER,
     !"position": INTEGER,
-    !"vk_message_id": LONG
+    !"vk_message_id": LONG,
+    !"created_timestamp": LONG
 }
 ```
 
@@ -347,7 +348,8 @@ Response body:
     {
         !"id": INTEGER,
         !"position": INTEGER,
-        !"vk_message_id": LONG
+        !"vk_message_id": LONG,
+        !"created_timestamp": LONG
     },
     ...
 ]
@@ -387,7 +389,8 @@ Response body:
 {
     !"id": INTEGER,
     !"position": INTEGER,
-    !"text": STRING
+    !"text": STRING,
+    !"created_timestamp": LONG
 }
 ```
 
@@ -402,7 +405,8 @@ Response body:
     {
         !"id": INTEGER,
         !"position": INTEGER,
-        !"text": STRING
+        !"text": STRING,
+        !"created_timestamp": LONG
     },
     ...
 ]
@@ -442,7 +446,8 @@ Response body:
 {
     !"id": INTEGER,
     !"position": INTEGER,
-    !"file_name": STRING
+    !"file_name": STRING,
+    !"created_timestamp": LONG
 }
 ```
 
@@ -457,7 +462,8 @@ Response body:
     {
         !"id": INTEGER,
         !"position": INTEGER,
-        !"file_name": STRING
+        !"file_name": STRING,
+        !"created_timestamp": LONG
     },
     ...
 ]
