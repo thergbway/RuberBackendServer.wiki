@@ -6,7 +6,7 @@ JSON Error object:
 ```json
 {
     !"code": ERROR_CODE,
-    "message": ERROR_MESSAGE
+    !"message": ERROR_MESSAGE
 }
 ```
 
