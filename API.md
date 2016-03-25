@@ -22,6 +22,7 @@ Response:
     !"id": INT
 }
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`
 
 ### 2 Orders
 
@@ -78,6 +79,7 @@ Request body:
 ```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`  
+Exceptions: `INVALID_ACCESS_TOKEN`  
 
 ##### 2.2 Get order by id
 
@@ -134,6 +136,7 @@ Response:
     ]
 }
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ##### 2.3 Get orders  
 Request: `GET /orders`  
@@ -153,6 +156,7 @@ Response:
     ...
 ]
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`
 
 ##### 2.4 Edit order  
 Request: `PUT /orders/{id}`  
@@ -183,6 +187,7 @@ Request body:
 }
 ```
 Response status: ```200 OK```  
+Exceptions: `INVALID_ACCESS_TOKEN`, `INVALID_REQUEST_JSON`, `NO_SUCH_ORDER`, `NOT_ENOUGH_ARGUMENTS` if you try to create(not update) discount or shipment or deadline_timestamp but not specified some fields.
 
 ### 3 Order positions  
 
@@ -204,6 +209,7 @@ Response body:
     !"amount": INTEGER
 }
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
 
 ##### 3.1.2 Get item replicas  
 
@@ -224,6 +230,7 @@ Response body:
     ...
 ]
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ##### 3.1.3 Delete item replica  
 
@@ -231,6 +238,7 @@ Request: `DELETE /orders/{order_id}/item_replicas/{replica_id}`
 Request params: `!access_token`  
 Request headers: -  
 Response status: ```204 NO CONTENT```  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
 
 ##### 3.1.4 Add item replica  
 
@@ -249,6 +257,7 @@ Request body:
 ```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/item_replicas/14`  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 #### 3.2 Vk Item replicas
 
@@ -270,6 +279,7 @@ Response body:
     !"vk_owner_id": INTEGER
 }
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
 
 ##### 3.2.2 Get vk item replicas  
 
@@ -292,6 +302,7 @@ Response body:
     ...
 ]
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ##### 3.2.3 Delete vk item replica  
 
@@ -299,6 +310,7 @@ Request: `DELETE /orders/{order_id}/vk_item_replicas/{replica_id}`
 Request params: `!access_token`  
 Request headers: -  
 Response status: ```204 NO CONTENT```  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`  
 
 ##### 3.2.4 Add vk item replica  
 
@@ -319,6 +331,7 @@ Request body:
 ```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/vk_item_replicas/14`  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ### 4 Pinned messages for Order  
 
@@ -336,6 +349,7 @@ Response body:
     !"created_timestamp": LONG
 }
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
 ##### 4.2 Get pinned messages
 
@@ -354,6 +368,7 @@ Response body:
     ...
 ]
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ##### 4.3 Delete pinned message
 
@@ -361,6 +376,7 @@ Request: `DELETE /orders/{order_id}/pinned_messages/{message_id}`
 Request params: `!access_token`  
 Request headers: -  
 Response status: ```204 NO CONTENT```  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
 ##### 4.4 Add pinned message  
 
@@ -376,6 +392,7 @@ Request body:
 ```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_messages/14`  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ### 5 Pinned texts for Order
 
@@ -392,7 +409,8 @@ Response body:
     !"text": STRING,
     !"created_timestamp": LONG
 }
-```
+```  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
 ##### 5.2 Get pinned texts
 
@@ -411,6 +429,7 @@ Response body:
     ...
 ]
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ##### 5.3 Delete pinned text
 
@@ -418,6 +437,7 @@ Request: `DELETE /orders/{order_id}/pinned_texts/{text_id}`
 Request params: `!access_token`  
 Request headers: -    
 Response status: ```204 NO CONTENT```  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`  
 
 ##### 5.4 Add pinned text  
 
@@ -433,6 +453,7 @@ Request body:
 ```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_texts/14`  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ### 6 Pinned files for Order
 
@@ -450,6 +471,7 @@ Response body:
     !"created_timestamp": LONG
 }
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
 ##### 6.2 Get pinned files
 
@@ -468,12 +490,14 @@ Response body:
     ...
 ]
 ```
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`
 
 ##### 6.3 Download pinned file content by id
 
 Request: `GET /orders/{order_id}/pinned_files/{file_id}/content`  
 Request params: `!access_token`  
-Request headers: `Accept=application/octet-stream` 
+Request headers: `Accept=application/octet-stream`  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
 ##### 6.4 Delete pinned file
 
@@ -481,6 +505,7 @@ Request: `DELETE /orders/{order_id}/pinned_files/{file_id}`
 Request params: `!access_token`  
 Request headers: -  
 Response status: ```204 NO CONTENT```  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
 ##### 6.5 Add pinned file  
 
@@ -491,7 +516,8 @@ Request headers: `Accept=application/json`, `Content-Type=multipart/form-data; b
 Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Create-pinned-file-request-body)  
 Request notes: do not forget about the boundary in `Content-Type=multipart/form-data` header. You must set the `position` parameter for this pinned file in requeset body. See the request body link.  
 Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/orders/12/pinned_files/43`
+Response headers: `Location: http://185.12.95.60:8081/ruber/orders/12/pinned_files/43`  
+Exceptions: `INVALID_ACCESS_TOKEN`, `NO_SUCH_ORDER`, `MULTIPART_IO_EXCEPTION`
 
 ### 7 Connected Vk groups
 
@@ -509,6 +535,7 @@ Response body:
     ...
 ]
 ```  
+Exceptions: `INVALID_ACCESS_TOKEN`
 
 ##### 7.2 Add connected vk group  
 
@@ -522,6 +549,7 @@ Request body:
 }
 ```
 Response status: `201 CREATED`  
+Exceptions: `INVALID_ACCESS_TOKEN`, `INVALID_REQUEST_JSON` if `vk_group_id` is missed or `null`
 
 ##### 7.3 Delete connected vk group
 
@@ -529,3 +557,4 @@ Request: `DELETE /connected_groups/{vk_group_id}`
 Request params: `!access_token`  
 Request headers: -  
 Response status: ```204 NO CONTENT```  
+Exceptions: `INVALID_ACCESS_TOKEN`
