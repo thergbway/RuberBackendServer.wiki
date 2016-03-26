@@ -22,7 +22,7 @@ Response:
     !"id": INT
 }
 ```
-Exceptions: `INVALID_ACCESS_TOKEN`
+Exceptions: `INVALID_EXTERNAL_APP_CREDENTIALS`
 
 ### 2 Orders
 
