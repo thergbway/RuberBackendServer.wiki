@@ -66,9 +66,6 @@ Request body:
             !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
             !"amount": INTEGER    
         },
-        ...        
-    ],
-    !"vk_item_replicas": [
         {
             !"title": STRING,
             !"description": STRING,
@@ -77,11 +74,13 @@ Request body:
             !"amount": INTEGER,
             !"vk_id": INTEGER,
             !"vk_owner_id": INTEGER    
-        },
+        }
         ...        
     ]
 }
 ```
+*Note*: it is possible to place `vk_item_replicas` with `vk_id` and `vk_owner_id` specified  
+as well as usual `item_replicas`   
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`  
 
@@ -122,9 +121,6 @@ Response:
             !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
             !"amount": INTEGER    
         },
-        ...        
-    ],
-    !"vk_item_replicas": [
         {
             !"id": INTEGER,
             !"title": STRING,
@@ -134,11 +130,12 @@ Response:
             !"amount": INTEGER,
             !"vk_id": INTEGER,
             !"vk_owner_id": INTEGER    
-        },
+        }
         ...        
     ]
 }
 ```
+*Note* method returns `item_replicas` and `vk_item_replicas` in `item_replicas` array
 Exceptions: `NO_SUCH_ORDER`
 
 ##### 2.3 Get orders  
@@ -189,11 +186,9 @@ Request body:
 Response status: ```200 OK```  
 Exceptions: `INVALID_REQUEST_JSON`, `NO_SUCH_ORDER`, `NOT_ENOUGH_ARGUMENTS` if you try to create(not update) discount or shipment or deadline_timestamp but not specified some fields.
 
-### 3 Order positions  
+### 3 Item replicas 
 
-#### 3.1 Item replicas
-
-##### 3.1.1 Get item replica by id  
+##### 3.1 Get item replica by id  
 
 Request: `GET /orders/{order_id}/item_replicas/{replica_id}`  
 Request headers: `Accept=application/json`  
@@ -205,12 +200,15 @@ Response body:
     !"description": STRING,
     !"thumb_photo": URL e.g. "http://google.com/pic1",
     !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
-    !"amount": INTEGER
+    !"amount": INTEGER,
+    
+    !"vk_id": INTEGER (specified for vk_item_replica only),
+    !"vk_owner_id": INTEGER (specified for vk_item_replica only)
 }
 ```
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
 
-##### 3.1.2 Get item replicas  
+##### 3.2 Get item replicas  
 
 Request: `GET /orders/{order_id}/item_replicas`  
 Request headers: `Accept=application/json`  
@@ -223,20 +221,23 @@ Response body:
         !"description": STRING,
         !"thumb_photo": URL e.g. "http://google.com/pic1",
         !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
-        !"amount": INTEGER
+        !"amount": INTEGER,
+        
+        !"vk_id": INTEGER (specified for vk_item_replica only),
+        !"vk_owner_id": INTEGER (specified for vk_item_replica only)
     },
     ...
 ]
 ```
 Exceptions: `NO_SUCH_ORDER`
 
-##### 3.1.3 Delete item replica  
+##### 3.3 Delete item replica  
 
 Request: `DELETE /orders/{order_id}/item_replicas/{replica_id}`  
 Response status: ```204 NO CONTENT```  
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
 
-##### 3.1.4 Add item replica  
+##### 3.4 Add item replica  
 
 Request: `POST /orders/{order_id}/item_replicas`  
 Request headers: `Content-Type=application/json`  
@@ -247,80 +248,14 @@ Request body:
     !"description": STRING,
     !"thumb_photo": URL e.g. "http://google.com/pic1",
     !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
-    !"amount": INTEGER
+    !"amount": INTEGER,
+    
+    !"vk_id": INTEGER (specify for vk_item_replica only),
+    !"vk_owner_id": INTEGER (specify for vk_item_replica only)
 }
 ```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/item_replicas/14`  
-Exceptions: `NO_SUCH_ORDER`
-
-#### 3.2 Vk Item replicas
-
-##### 3.2.1 Get vk item replica by id  
-
-Request: `GET /orders/{order_id}/vk_item_replicas/{replica_id}`  
-Request headers: `Accept=application/json`  
-Response body:  
-```json
-{
-    !"id": INTEGER,
-    !"title": STRING,
-    !"description": STRING,
-    !"thumb_photo": URL e.g. "http://google.com/pic1",
-    !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
-    !"amount": INTEGER,
-    !"vk_id": INTEGER,
-    !"vk_owner_id": INTEGER
-}
-```
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
-
-##### 3.2.2 Get vk item replicas  
-
-Request: `GET /orders/{order_id}/vk_item_replicas`  
-Request headers: `Accept=application/json`  
-Response body:  
-```json
-[
-    {
-        !"id": INTEGER,
-        !"title": STRING,
-        !"description": STRING,
-        !"thumb_photo": URL e.g. "http://google.com/pic1",
-        !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
-        !"amount": INTEGER,
-        !"vk_id": INTEGER,
-        !"vk_owner_id": INTEGER
-    },
-    ...
-]
-```
-Exceptions: `NO_SUCH_ORDER`
-
-##### 3.2.3 Delete vk item replica  
-
-Request: `DELETE /orders/{order_id}/vk_item_replicas/{replica_id}`  
-Response status: ```204 NO CONTENT```  
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`  
-
-##### 3.2.4 Add vk item replica  
-
-Request: `POST /orders/{order_id}/vk_item_replicas`  
-Request headers: `Content-Type=application/json`  
-Request body:  
-```json
-{
-    !"title": STRING,
-    !"description": STRING,
-    !"thumb_photo": URL e.g. "http://google.com/pic1",
-    !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
-    !"amount": INTEGER,
-    !"vk_id": INTEGER,
-    !"vk_owner_id": INTEGER
-}
-```
-Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/vk_item_replicas/14`  
 Exceptions: `NO_SUCH_ORDER`
 
 ### 4 Pinned messages for Order  
