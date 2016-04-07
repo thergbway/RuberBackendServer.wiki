@@ -135,7 +135,7 @@ Response:
     ]
 }
 ```
-*Note* method returns `item_replicas` and `vk_item_replicas` in `item_replicas` array
+*Note* method returns `item_replicas` and `vk_item_replicas` in `item_replicas` array  
 Exceptions: `NO_SUCH_ORDER`
 
 ##### 2.3 Get orders  
