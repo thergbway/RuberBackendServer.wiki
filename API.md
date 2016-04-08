@@ -1,11 +1,29 @@
-### 0. Token authentication
+### 0. Response and error wrappers
+All success and error responses are wrapped.  
+`error response`: 
+```json
+{
+    "error": JSON_ERROR_OBJECT
+}
+```
+JSON_ERROR_OBJECT is explained on [API errors page](https://github.com/thergbway/RuberBackendServer/wiki/API-errors)  
+
+`success response`:
+```json
+{
+    "response": REST_API_METHOD_RESPONSE_OBJECT
+}
+```
+REST_API_METHOD_RESPONSE_OBJECT is a response of the methods explained below
+
+### 1. Token authentication
 
 All methods that are not marked as `no token needed` must be executed with `Token` header presented. `Token` header must be filled with existing token that was taken after authentication step.  
 Exceptions: `INVALID_ACCESS_TOKEN`, `NO_ACCESS_TOKEN`
 
-### 1. Authentification  
+### 2. Authentification  
 
-##### 1.1 User authentification
+##### 2.1 User authentification
 *Note*: `no token needed`
 
 Request: `POST /auth`  
@@ -30,9 +48,9 @@ Response:
 ```
 Exceptions: `INVALID_EXTERNAL_APP_CREDENTIALS`
 
-### 2 Orders
+### 3 Orders
 
-##### 2.1 Add order
+##### 3.1 Add order
 
 Request: `POST /orders`  
 Request headers: `Content-Type=application/json`  
@@ -84,7 +102,7 @@ as well as usual `item_replicas`
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`  
 
-##### 2.2 Get order by id
+##### 3.2 Get order by id
 
 Request: `GET /orders/{id}`  
 Request headers: `Accept=application/json`  
@@ -138,7 +156,7 @@ Response:
 *Note* method returns `item_replicas` and `vk_item_replicas` in `item_replicas` array  
 Exceptions: `NO_SUCH_ORDER`
 
-##### 2.3 Get orders  
+##### 3.3 Get orders  
 Request: `GET /orders`  
 Request headers: `Accept=application/json`  
 Response:  
@@ -156,7 +174,7 @@ Response:
 ]
 ```
 
-##### 2.4 Edit order  
+##### 3.4 Edit order  
 Request: `PUT /orders/{id}`  
 Request headers: `Content-Type=application/json`  
 Request body:
@@ -186,9 +204,9 @@ Request body:
 Response status: ```200 OK```  
 Exceptions: `INVALID_REQUEST_JSON`, `NO_SUCH_ORDER`, `NOT_ENOUGH_ARGUMENTS` if you try to create(not update) discount or shipment or deadline_timestamp but not specified some fields.
 
-### 3 Item replicas 
+### 4 Item replicas 
 
-##### 3.1 Get item replica by id  
+##### 4.1 Get item replica by id  
 
 Request: `GET /orders/{order_id}/item_replicas/{replica_id}`  
 Request headers: `Accept=application/json`  
@@ -208,7 +226,7 @@ Response body:
 ```
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
 
-##### 3.2 Get item replicas  
+##### 4.2 Get item replicas  
 
 Request: `GET /orders/{order_id}/item_replicas`  
 Request headers: `Accept=application/json`  
@@ -231,13 +249,13 @@ Response body:
 ```
 Exceptions: `NO_SUCH_ORDER`
 
-##### 3.3 Delete item replica  
+##### 4.3 Delete item replica  
 
 Request: `DELETE /orders/{order_id}/item_replicas/{replica_id}`  
 Response status: ```204 NO CONTENT```  
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
 
-##### 3.4 Add item replica  
+##### 4.4 Add item replica  
 
 Request: `POST /orders/{order_id}/item_replicas`  
 Request headers: `Content-Type=application/json`  
@@ -258,9 +276,9 @@ Response status: `201 CREATED`
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/item_replicas/14`  
 Exceptions: `NO_SUCH_ORDER`
 
-### 4 Pinned messages for Order  
+### 5 Pinned messages for Order  
 
-##### 4.1 Get pinned message by id
+##### 5.1 Get pinned message by id
 
 Request: `GET /orders/{order_id}/pinned_messages/{message_id}`  
 Request headers: `Accept=application/json`  
@@ -275,7 +293,7 @@ Response body:
 ```
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
-##### 4.2 Get pinned messages
+##### 5.2 Get pinned messages
 
 Request: `GET /orders/{order_id}/pinned_messages`  
 Request headers: `Accept=application/json`  
@@ -293,13 +311,13 @@ Response body:
 ```
 Exceptions: `NO_SUCH_ORDER`
 
-##### 4.3 Delete pinned message
+##### 5.3 Delete pinned message
 
 Request: `DELETE /orders/{order_id}/pinned_messages/{message_id}`  
 Response status: ```204 NO CONTENT```  
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
-##### 4.4 Add pinned message  
+##### 5.4 Add pinned message  
 
 Request: `POST /orders/{order_id}/pinned_messages`  
 Request headers: `Content-Type=application/json`  
@@ -314,9 +332,9 @@ Response status: `201 CREATED`
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_messages/14`  
 Exceptions: `NO_SUCH_ORDER`
 
-### 5 Pinned texts for Order
+### 6 Pinned texts for Order
 
-##### 5.1 Get pinned text by id
+##### 6.1 Get pinned text by id
 
 Request: `GET /orders/{order_id}/pinned_texts/{text_id}`  
 Request headers: `Accept=application/json`  
@@ -331,7 +349,7 @@ Response body:
 ```  
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
-##### 5.2 Get pinned texts
+##### 6.2 Get pinned texts
 
 Request: `GET /orders/{order_id}/pinned_texts`  
 Request headers: `Accept=application/json`  
@@ -349,13 +367,13 @@ Response body:
 ```
 Exceptions: `NO_SUCH_ORDER`
 
-##### 5.3 Delete pinned text
+##### 6.3 Delete pinned text
 
 Request: `DELETE /orders/{order_id}/pinned_texts/{text_id}`  
 Response status: ```204 NO CONTENT```  
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`  
 
-##### 5.4 Add pinned text  
+##### 6.4 Add pinned text  
 
 Request: `POST /orders/{order_id}/pinned_texts`  
 Request headers: `Content-Type=application/json`  
@@ -370,9 +388,9 @@ Response status: `201 CREATED`
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_texts/14`  
 Exceptions: `NO_SUCH_ORDER`
 
-### 6 Pinned files for Order
+### 7 Pinned files for Order
 
-##### 6.1 Get pinned file by id
+##### 7.1 Get pinned file by id
 
 Request: `GET /orders/{order_id}/pinned_files/{file_id}`  
 Request headers: `Accept=application/json`  
@@ -387,7 +405,7 @@ Response body:
 ```
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
-##### 6.2 Get pinned files
+##### 7.2 Get pinned files
 
 Request: `GET /orders/{order_id}/pinned_files`  
 Request headers: `Accept=application/json`  
@@ -405,19 +423,19 @@ Response body:
 ```
 Exceptions: `NO_SUCH_ORDER`
 
-##### 6.3 Download pinned file content by id
+##### 7.3 Download pinned file content by id
 
 Request: `GET /orders/{order_id}/pinned_files/{file_id}/content`  
 Request headers: `Accept=application/octet-stream`  
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
-##### 6.4 Delete pinned file
+##### 7.4 Delete pinned file
 
 Request: `DELETE /orders/{order_id}/pinned_files/{file_id}`  
 Response status: ```204 NO CONTENT```  
 Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
 
-##### 6.5 Add pinned file  
+##### 7.5 Add pinned file  
 
 *NOTE! This is a multipart request. You must follow the appropriate standart*  
 Request: `POST /orders/{order_id}/pinned_files/{file_id}`  
@@ -428,9 +446,9 @@ Response status: `201 CREATED`
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/12/pinned_files/43`  
 Exceptions: `NO_SUCH_ORDER`, `MULTIPART_IO_EXCEPTION`
 
-### 7 Connected Vk groups
+### 8 Connected Vk groups
 
-##### 7.1 Get connected vk groups
+##### 8.1 Get connected vk groups
 
 Request: `GET /connected_groups`  
 Request headers: `Accept=application/json`  
@@ -444,7 +462,7 @@ Response body:
 ]
 ```  
 
-##### 7.2 Add connected vk group  
+##### 8.2 Add connected vk group  
 
 Request: `POST /connected_groups`  
 Request headers: `Content-Type=application/json`  
@@ -457,7 +475,7 @@ Request body:
 Response status: `201 CREATED`  
 Exceptions: `INVALID_REQUEST_JSON` if `vk_group_id` is missed or `null`
 
-##### 7.3 Delete connected vk group
+##### 8.3 Delete connected vk group
 
 Request: `DELETE /connected_groups/{vk_group_id}`  
 Response status: ```204 NO CONTENT```  
