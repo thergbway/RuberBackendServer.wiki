@@ -99,7 +99,54 @@ Request body:
 }
 ```
 *Note*: it is possible to place `vk_item_replicas` with `vk_id` and `vk_owner_id` specified  
-as well as usual `item_replicas`   
+as well as usual `item_replicas` 
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"title": STRING,
+    "description": STRING,
+    !"status": ENUM("WAITING", "PAID", "DONE", "CANCELLED"),
+    !"created_timestamp": LONG,
+    !"deadline_timestamp": LONG or NULL,
+    !"customer": {
+        !"name": STRING,
+        !"phone": STRING,
+        !"vk_id": INTEGER or NULL
+    },
+    !"shipment": NULL or {
+        !"address": STRING,
+        !"cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    !"discount": NULL or {
+        !"title": STRING,
+        !"description": STRING,
+        !"thumb_photo": URL e.g. "http://google.com/pic1",
+        !"cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    !"item_replicas": [
+        {
+            !"id": INTEGER,
+            !"title": STRING,
+            !"description": STRING,
+            !"thumb_photo": URL e.g. "http://google.com/pic1",
+            !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+            !"amount": INTEGER    
+        },
+        {
+            !"id": INTEGER,
+            !"title": STRING,
+            !"description": STRING,
+            !"thumb_photo": URL e.g. "http://google.com/pic1",
+            !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+            !"amount": INTEGER,
+            !"vk_id": INTEGER,
+            !"vk_owner_id": INTEGER    
+        }
+        ...        
+    ]
+}
+```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`  
 
@@ -202,6 +249,53 @@ Request body:
     }
 }
 ```
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"title": STRING,
+    "description": STRING,
+    !"status": ENUM("WAITING", "PAID", "DONE", "CANCELLED"),
+    !"created_timestamp": LONG,
+    !"deadline_timestamp": LONG or NULL,
+    !"customer": {
+        !"name": STRING,
+        !"phone": STRING,
+        !"vk_id": INTEGER or NULL
+    },
+    !"shipment": NULL or {
+        !"address": STRING,
+        !"cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    !"discount": NULL or {
+        !"title": STRING,
+        !"description": STRING,
+        !"thumb_photo": URL e.g. "http://google.com/pic1",
+        !"cost": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99"
+    },
+    !"item_replicas": [
+        {
+            !"id": INTEGER,
+            !"title": STRING,
+            !"description": STRING,
+            !"thumb_photo": URL e.g. "http://google.com/pic1",
+            !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+            !"amount": INTEGER    
+        },
+        {
+            !"id": INTEGER,
+            !"title": STRING,
+            !"description": STRING,
+            !"thumb_photo": URL e.g. "http://google.com/pic1",
+            !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+            !"amount": INTEGER,
+            !"vk_id": INTEGER,
+            !"vk_owner_id": INTEGER    
+        }
+        ...        
+    ]
+}
+```
 Response status: ```200 OK```  
 Exceptions: `INVALID_REQUEST_JSON`, `NO_SUCH_ORDER`, `NOT_ENOUGH_ARGUMENTS` if you try to create(not update) discount or shipment or deadline_timestamp but not specified some fields.
 
@@ -273,6 +367,20 @@ Request body:
     !"vk_owner_id": INTEGER (specify for vk_item_replica only)
 }
 ```
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"title": STRING,
+    !"description": STRING,
+    !"thumb_photo": URL e.g. "http://google.com/pic1",
+    !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
+    !"amount": INTEGER,
+    
+    !"vk_id": INTEGER (specified for vk_item_replica only),
+    !"vk_owner_id": INTEGER (specified for vk_item_replica only)
+}
+```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/item_replicas/14`  
 Exceptions: `NO_SUCH_ORDER`
@@ -329,6 +437,15 @@ Request body:
     !"vk_message_id": LONG
 }
 ```
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"position": INTEGER,
+    !"vk_message_id": LONG,
+    !"created_timestamp": LONG
+}
+```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_messages/14`  
 Exceptions: `NO_SUCH_ORDER`
@@ -383,6 +500,15 @@ Request body:
 {
     !"position": INTEGER,
     !"text": STRING
+}
+```
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"position": INTEGER,
+    !"text": STRING,
+    !"created_timestamp": LONG
 }
 ```
 Response status: `201 CREATED`  
@@ -443,6 +569,15 @@ Request: `POST /orders/{order_id}/pinned_files/{file_id}`
 Request headers: `Accept=application/json`, `Content-Type=multipart/form-data; boundary={boundary}`    
 Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Create-pinned-file-request-body)  
 Request notes: do not forget about the boundary in `Content-Type=multipart/form-data` header. You must set the `position` parameter for this pinned file in requeset body. See the request body link.  
+Response body:  
+```json
+{
+    !"id": INTEGER,
+    !"position": INTEGER,
+    !"file_name": STRING,
+    !"created_timestamp": LONG
+}
+```
 Response status: `201 CREATED`  
 Response headers: `Location: http://185.12.95.60:8081/ruber/orders/12/pinned_files/43`  
 Exceptions: `NO_SUCH_ORDER`, `MULTIPART_IO_EXCEPTION`
@@ -473,6 +608,15 @@ Request body:
     !"vk_group_id": INTEGER
 }
 ```
+Response body:  
+```json
+[
+    INTEGER,
+    INTEGER,
+    INTEGER,
+    ...
+]
+```  
 Response status: `201 CREATED`  
 Exceptions: `INVALID_REQUEST_JSON` if `vk_group_id` is missed or `null`
 
