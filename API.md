@@ -1,6 +1,6 @@
 ### 0. Response and error wrappers
 All success and error responses are wrapped.  
-`error response`: 
+`error_response`: 
 ```json
 {
     "error": JSON_ERROR_OBJECT
@@ -8,13 +8,14 @@ All success and error responses are wrapped.
 ```
 JSON_ERROR_OBJECT is explained on [API errors page](https://github.com/thergbway/RuberBackendServer/wiki/API-errors)  
 
-`success response`:
+`success_response`:
 ```json
 {
     "response": REST_API_METHOD_RESPONSE_OBJECT
 }
 ```
-REST_API_METHOD_RESPONSE_OBJECT is a response of the methods explained below
+REST_API_METHOD_RESPONSE_OBJECT is a response of the methods explained below.  
+*Note*: `success_response`  can be empty if method returns an empty response e.g. delete methods
 
 ### 1. Token authentication
 
