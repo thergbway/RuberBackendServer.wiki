@@ -53,7 +53,7 @@ Exceptions: `INVALID_EXTERNAL_APP_CREDENTIALS`
 
 ##### 3.1 Add order
 
-Request: `POST /orders`  
+Request: `POST /markets/{market_id}/orders`  
 Request headers: `Content-Type=application/json`  
 Request body:
 ```json
@@ -91,14 +91,13 @@ Request body:
             !"thumb_photo": URL e.g. "http://google.com/pic1",
             !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
             !"amount": INTEGER,
-            !"vk_id": INTEGER,
-            !"vk_owner_id": INTEGER    
+            !"vk_id": INTEGER    
         }
         ...        
     ]
 }
 ```
-*Note*: it is possible to place `vk_item_replicas` with `vk_id` and `vk_owner_id` specified  
+*Note*: it is possible to place `vk_item_replicas` with `vk_id` specified  
 as well as usual `item_replicas` 
 Response body:  
 ```json
@@ -140,19 +139,19 @@ Response body:
             !"thumb_photo": URL e.g. "http://google.com/pic1",
             !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
             !"amount": INTEGER,
-            !"vk_id": INTEGER,
-            !"vk_owner_id": INTEGER    
+            !"vk_id": INTEGER    
         }
         ...        
     ]
 }
 ```
 Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11`  
+Response headers: `Location: http://185.12.95.60:8081/ruber/markets/13/orders/11`  
+Exceptions: `NO_SUCH_MARKET`  
 
 ##### 3.2 Get order by id
 
-Request: `GET /orders/{id}`  
+Request: `GET /markets/{market_id}/orders/{id}`  
 Request headers: `Accept=application/json`  
 Response:  
 ```json
@@ -194,18 +193,17 @@ Response:
             !"thumb_photo": URL e.g. "http://google.com/pic1",
             !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
             !"amount": INTEGER,
-            !"vk_id": INTEGER,
-            !"vk_owner_id": INTEGER    
+            !"vk_id": INTEGER    
         }
         ...        
     ]
 }
 ```
 *Note* method returns `item_replicas` and `vk_item_replicas` in `item_replicas` array  
-Exceptions: `NO_SUCH_ORDER`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`
 
 ##### 3.3 Get orders  
-Request: `GET /orders`  
+Request: `GET /markets/{market_id}/orders`  
 Request headers: `Accept=application/json`  
 Response:  
 ```json
@@ -220,10 +218,11 @@ Response:
     },
     ...
 ]
-```
+```  
+Exceptions: `NO_SUCH_MARKET`  
 
 ##### 3.4 Edit order  
-Request: `PUT /orders/{id}`  
+Request: `PUT /markets/{market_id}/orders/{id}`  
 Request headers: `Content-Type=application/json`  
 Request body:
 ```json
@@ -289,21 +288,20 @@ Response body:
             !"thumb_photo": URL e.g. "http://google.com/pic1",
             !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
             !"amount": INTEGER,
-            !"vk_id": INTEGER,
-            !"vk_owner_id": INTEGER    
+            !"vk_id": INTEGER    
         }
         ...        
     ]
 }
 ```
 Response status: ```200 OK```  
-Exceptions: `INVALID_REQUEST_JSON`, `NO_SUCH_ORDER`, `NOT_ENOUGH_ARGUMENTS` if you try to create(not update) discount or shipment or deadline_timestamp but not specified some fields.
+Exceptions: `INVALID_REQUEST_JSON`, `NO_SUCH_ORDER`, `NO_SUCH_MARKET`, `NOT_ENOUGH_ARGUMENTS` if you try to create(not update) discount or shipment or deadline_timestamp but not specified some fields.
 
 ### 4 Item replicas 
 
 ##### 4.1 Get item replica by id  
 
-Request: `GET /orders/{order_id}/item_replicas/{replica_id}`  
+Request: `GET /markets/{market_id}/orders/{order_id}/item_replicas/{replica_id}`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -315,15 +313,14 @@ Response body:
     !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
     !"amount": INTEGER,
     
-    !"vk_id": INTEGER (specified for vk_item_replica only),
-    !"vk_owner_id": INTEGER (specified for vk_item_replica only)
+    !"vk_id": INTEGER (specified for vk_item_replica only)
 }
 ```
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`, `NO_SUCH_ORDER_POSITION`
 
 ##### 4.2 Get item replicas  
 
-Request: `GET /orders/{order_id}/item_replicas`  
+Request: `GET /markets/{market_id}/orders/{order_id}/item_replicas`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -336,23 +333,22 @@ Response body:
         !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
         !"amount": INTEGER,
         
-        !"vk_id": INTEGER (specified for vk_item_replica only),
-        !"vk_owner_id": INTEGER (specified for vk_item_replica only)
+        !"vk_id": INTEGER (specified for vk_item_replica only)
     },
     ...
 ]
 ```
-Exceptions: `NO_SUCH_ORDER`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`
 
 ##### 4.3 Delete item replica  
 
-Request: `DELETE /orders/{order_id}/item_replicas/{replica_id}`  
+Request: `DELETE /markets/{market_id}/orders/{order_id}/item_replicas/{replica_id}`  
 Response status: ```204 NO CONTENT```  
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_ORDER_POSITION`, `NO_SUCH_MARKET`
 
 ##### 4.4 Add item replica  
 
-Request: `POST /orders/{order_id}/item_replicas`  
+Request: `POST /markets/{market_id}/orders/{order_id}/item_replicas`  
 Request headers: `Content-Type=application/json`  
 Request body:  
 ```json
@@ -363,8 +359,7 @@ Request body:
     !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
     !"amount": INTEGER,
     
-    !"vk_id": INTEGER (specify for vk_item_replica only),
-    !"vk_owner_id": INTEGER (specify for vk_item_replica only)
+    !"vk_id": INTEGER (specify for vk_item_replica only)
 }
 ```
 Response body:  
@@ -377,19 +372,18 @@ Response body:
     !"price": POSITIVE BIGDECIMAL(scale = 2) e.g. "14.99",
     !"amount": INTEGER,
     
-    !"vk_id": INTEGER (specified for vk_item_replica only),
-    !"vk_owner_id": INTEGER (specified for vk_item_replica only)
+    !"vk_id": INTEGER (specified for vk_item_replica only)
 }
 ```
 Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/item_replicas/14`  
-Exceptions: `NO_SUCH_ORDER`
+Response headers: `Location: http://185.12.95.60:8081/ruber/markets/13/orders/11/item_replicas/14`  
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`
 
 ### 5 Pinned messages for Order  
 
 ##### 5.1 Get pinned message by id
 
-Request: `GET /orders/{order_id}/pinned_messages/{message_id}`  
+Request: `GET /markets/{market_id}/orders/{order_id}/pinned_messages/{message_id}`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -400,11 +394,11 @@ Response body:
     !"created_timestamp": LONG
 }
 ```
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`, `NO_SUCH_MARKET`
 
 ##### 5.2 Get pinned messages
 
-Request: `GET /orders/{order_id}/pinned_messages`  
+Request: `GET /markets/{market_id}/orders/{order_id}/pinned_messages`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -418,17 +412,17 @@ Response body:
     ...
 ]
 ```
-Exceptions: `NO_SUCH_ORDER`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`
 
 ##### 5.3 Delete pinned message
 
-Request: `DELETE /orders/{order_id}/pinned_messages/{message_id}`  
+Request: `DELETE /markets/{market_id}/orders/{order_id}/pinned_messages/{message_id}`  
 Response status: ```204 NO CONTENT```  
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`, `NO_SUCH_MARKET`
 
 ##### 5.4 Add pinned message  
 
-Request: `POST /orders/{order_id}/pinned_messages`  
+Request: `POST /markets/{market_id}/orders/{order_id}/pinned_messages`  
 Request headers: `Content-Type=application/json`  
 Request body:  
 ```json
@@ -447,14 +441,14 @@ Response body:
 }
 ```
 Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_messages/14`  
-Exceptions: `NO_SUCH_ORDER`
+Response headers: `Location: http://185.12.95.60:8081/ruber/markets/13/orders/11/pinned_messages/14`  
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`
 
 ### 6 Pinned texts for Order
 
 ##### 6.1 Get pinned text by id
 
-Request: `GET /orders/{order_id}/pinned_texts/{text_id}`  
+Request: `GET /markets/{market_id}/orders/{order_id}/pinned_texts/{text_id}`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -465,11 +459,11 @@ Response body:
     !"created_timestamp": LONG
 }
 ```  
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`, `NO_SUCH_MARKET`
 
 ##### 6.2 Get pinned texts
 
-Request: `GET /orders/{order_id}/pinned_texts`  
+Request: `GET /markets/{market_id}/orders/{order_id}/pinned_texts`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -483,17 +477,17 @@ Response body:
     ...
 ]
 ```
-Exceptions: `NO_SUCH_ORDER`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`
 
 ##### 6.3 Delete pinned text
 
-Request: `DELETE /orders/{order_id}/pinned_texts/{text_id}`  
+Request: `DELETE /markets/{market_id}/orders/{order_id}/pinned_texts/{text_id}`  
 Response status: ```204 NO CONTENT```  
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`  
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`, `NO_SUCH_MARKET`  
 
 ##### 6.4 Add pinned text  
 
-Request: `POST /orders/{order_id}/pinned_texts`  
+Request: `POST /markets/{market_id}/orders/{order_id}/pinned_texts`  
 Request headers: `Content-Type=application/json`  
 Request body:  
 ```json
@@ -512,14 +506,14 @@ Response body:
 }
 ```
 Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/orders/11/pinned_texts/14`  
-Exceptions: `NO_SUCH_ORDER`
+Response headers: `Location: http://185.12.95.60:8081/ruber/markets/13/orders/11/pinned_texts/14`  
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`
 
 ### 7 Pinned files for Order
 
 ##### 7.1 Get pinned file by id
 
-Request: `GET /orders/{order_id}/pinned_files/{file_id}`  
+Request: `GET /markets/{market_id}/orders/{order_id}/pinned_files/{file_id}`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -530,11 +524,11 @@ Response body:
     !"created_timestamp": LONG
 }
 ```
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`, `NO_SUCH_MARKET`
 
 ##### 7.2 Get pinned files
 
-Request: `GET /orders/{order_id}/pinned_files`  
+Request: `GET /markets/{market_id}/orders/{order_id}/pinned_files`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -548,24 +542,24 @@ Response body:
     ...
 ]
 ```
-Exceptions: `NO_SUCH_ORDER`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_MARKET`
 
 ##### 7.3 Download pinned file content by id
 
-Request: `GET /orders/{order_id}/pinned_files/{file_id}/content`  
+Request: `GET /markets/{market_id}/orders/{order_id}/pinned_files/{file_id}/content`  
 Request headers: `Accept=application/octet-stream`  
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`, `NO_SUCH_MARKET`
 
 ##### 7.4 Delete pinned file
 
-Request: `DELETE /orders/{order_id}/pinned_files/{file_id}`  
+Request: `DELETE /markets/{market_id}/orders/{order_id}/pinned_files/{file_id}`  
 Response status: ```204 NO CONTENT```  
-Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`
+Exceptions: `NO_SUCH_ORDER`, `NO_SUCH_PINNED_ITEM`, `NO_SUCH_MARKET`
 
 ##### 7.5 Add pinned file  
 
 *NOTE! This is a multipart request. You must follow the appropriate standart*  
-Request: `POST /orders/{order_id}/pinned_files/{file_id}`  
+Request: `POST /markets/{market_id}/orders/{order_id}/pinned_files/{file_id}`  
 Request headers: `Accept=application/json`, `Content-Type=multipart/form-data; boundary={boundary}`    
 Request body: [`link`](https://github.com/thergbway/RuberBackendServer/wiki/Create-pinned-file-request-body)  
 Request notes: do not forget about the boundary in `Content-Type=multipart/form-data` header. You must set the `position` parameter for this pinned file in requeset body. See the request body link.  
@@ -579,14 +573,14 @@ Response body:
 }
 ```
 Response status: `201 CREATED`  
-Response headers: `Location: http://185.12.95.60:8081/ruber/orders/12/pinned_files/43`  
-Exceptions: `NO_SUCH_ORDER`, `MULTIPART_IO_EXCEPTION`
+Response headers: `Location: http://185.12.95.60:8081/ruber/markets/13/orders/12/pinned_files/43`  
+Exceptions: `NO_SUCH_ORDER`, `MULTIPART_IO_EXCEPTION`, `NO_SUCH_MARKET`
 
-### 8 Connected Vk groups
+### 8 Connected Vk markets
 
-##### 8.1 Get connected vk groups
+##### 8.1 Get connected vk markets
 
-Request: `GET /connected_groups`  
+Request: `GET /markets`  
 Request headers: `Accept=application/json`  
 Response body:  
 ```json
@@ -598,9 +592,9 @@ Response body:
 ]
 ```  
 
-##### 8.2 Add connected vk group  
+##### 8.2 Add connected vk market  
 
-Request: `POST /connected_groups`  
+Request: `POST /markets`  
 Request headers: `Content-Type=application/json`  
 Request body:  
 ```json
@@ -620,7 +614,7 @@ Response body:
 Response status: `201 CREATED`  
 Exceptions: `INVALID_REQUEST_JSON` if `vk_group_id` is missed or `null`
 
-##### 8.3 Delete connected vk group
+##### 8.3 Delete connected vk market
 
-Request: `DELETE /connected_groups/{vk_group_id}`  
+Request: `DELETE /markets/{vk_group_id}`  
 Response status: ```204 NO CONTENT```  
